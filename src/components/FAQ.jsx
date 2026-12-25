@@ -1,94 +1,145 @@
-import { useState } from 'react';
-import { Plus, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Plus, Minus } from 'lucide-react';
 
 const faqs = [
   {
-    question: "Je suis débutant complet, c'est fait pour moi ?",
-    answer:
-      "Oui. 60% des personnes que j'accompagne n'avaient jamais mis les pieds dans une salle. On part de zéro, sans jugement.",
+    q: 'Je suis débutant complet, c\'est fait pour moi ?',
+    a: 'Oui. 60% des personnes que j\'accompagne n\'avaient jamais mis les pieds dans une salle. On part de zéro, sans jugement, avec un programme adapté à ton niveau actuel.',
   },
   {
-    question: 'Combien de temps par semaine ?',
-    answer:
-      "Selon le programme, entre 2 et 3 séances par semaine de 45 min à 1h. On adapte toujours à ta disponibilité réelle, pas à un idéal impossible.",
+    q: 'Combien de temps par semaine ?',
+    a: '2 séances de 1h minimum. C\'est le seuil pour progresser durablement. Au-delà, on s\'adapte à ton emploi du temps.',
   },
   {
-    question: 'Où se déroulent les séances ?',
-    answer:
-      "Au studio Sport Forge (12 rue des Arts, Lille) ou en visio selon le programme choisi. Le bilan initial peut se faire à distance.",
+    q: 'Où se déroulent les séances ?',
+    a: 'Au studio FORGE à Cotonou (Quartier Haie Vive) ou en extérieur selon la saison. Possibilité de coaching à distance pour certains programmes.',
   },
   {
-    question: 'Quels sont les tarifs ?',
-    answer:
-      "Les programmes démarrent à 240€/mois. Le bilan initial est toujours offert, sans engagement. Contacte-moi pour un devis personnalisé.",
+    q: 'Quels sont les tarifs ?',
+    a: 'Les programmes démarrent à 160 000 FCFA/mois. Chaque formule est détaillée après le bilan offert. Aucune surprise, tout est transparent.',
   },
   {
-    question: 'Et si je dois annuler une séance ?',
-    answer:
-      "Préviens 24h à l'avance et on reprogramme sans frais. La vie, ça arrive — ça ne doit pas être un frein à la régularité.",
+    q: 'Et si je dois annuler une séance ?',
+    a: 'Annulation gratuite 24h à l\'avance. La vie est imprévisible — on reste flexibles tout en maintenant le cap.',
   },
 ];
 
-export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(0);
+function FAQItem({ item, isOpen, onToggle }) {
+  const contentRef = useRef(null);
 
-  const toggle = (i) => setOpenIndex(openIndex === i ? null : i);
+  return (
+    <div style={{
+      borderBottom: '1px solid rgba(245,244,240,0.08)',
+    }}>
+      <button
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        style={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '1.5rem 0',
+          background: 'transparent',
+          border: 'none',
+          textAlign: 'left',
+          gap: '1rem',
+        }}
+      >
+        <span style={{
+          fontSize: 'clamp(0.95rem, 2vw, 1.05rem)',
+          fontWeight: 600,
+          color: '#F5F4F0',
+          lineHeight: 1.4,
+        }}>
+          {item.q}
+        </span>
+        <div style={{
+          flexShrink: 0,
+          width: '28px',
+          height: '28px',
+          border: '1px solid rgba(198,244,50,0.4)',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#C6F432',
+          transition: 'background 0.2s',
+          background: isOpen ? 'rgba(198,244,50,0.1)' : 'transparent',
+        }}>
+          {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+        </div>
+      </button>
+
+      <div
+        ref={contentRef}
+        style={{
+          maxHeight: isOpen ? '300px' : '0',
+          overflow: 'hidden',
+          transition: 'max-height 0.35s ease',
+        }}
+      >
+        <p style={{
+          fontSize: '0.92rem',
+          color: 'rgba(245,244,240,0.6)',
+          lineHeight: 1.8,
+          paddingBottom: '1.5rem',
+        }}>
+          {item.a}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState(null);
+  const titleRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) titleRef.current?.classList.add('visible'); },
+      { threshold: 0.2 }
+    );
+    if (titleRef.current) observer.observe(titleRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      id="faq"
-      className="py-20 lg:py-32"
-      style={{ backgroundColor: 'var(--color-black)' }}
+      style={{
+        background: '#0A0A0A',
+        padding: '7rem 1.5rem',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+        {/* Title */}
+        <div ref={titleRef} className="reveal" style={{ marginBottom: '3rem', textAlign: 'center' }}>
+          <h2 style={{
+            fontFamily: "'Anton', sans-serif",
+            fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+            textTransform: 'uppercase',
+            color: '#F5F4F0',
+            lineHeight: 1,
+            marginBottom: '0.75rem',
+          }}>
+            VOS <span style={{ color: '#C6F432' }}>QUESTIONS</span>
+          </h2>
+          <p style={{ fontSize: '0.95rem', color: 'rgba(245,244,240,0.45)' }}>
+            Tout ce que tu veux savoir avant de te lancer.
+          </p>
+        </div>
 
-          {/* Left — titre */}
-          <div>
-            <p className="section-label">FAQ</p>
-            <h2
-              className="heading-xl mb-6"
-              style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', color: 'var(--color-white)' }}
-            >
-              Tes<br />questions
-            </h2>
-            <p className="text-sm" style={{ color: 'var(--color-gray)' }}>
-              Une autre question ? Écris-moi, je réponds personnellement.
-            </p>
-          </div>
-
-          {/* Right — accordéon */}
-          <div>
-            {faqs.map((faq, i) => (
-              <div key={i} className="accordion-item">
-                <button
-                  className="accordion-trigger"
-                  onClick={() => toggle(i)}
-                  aria-expanded={openIndex === i}
-                >
-                  <span>{faq.question}</span>
-                  <span
-                    className="shrink-0 ml-4 transition-transform duration-200"
-                    style={{ color: 'var(--color-lime)' }}
-                  >
-                    {openIndex === i ? <X size={20} /> : <Plus size={20} />}
-                  </span>
-                </button>
-
-                <div
-                  className="accordion-content"
-                  style={{
-                    maxHeight: openIndex === i ? '300px' : '0',
-                    paddingBottom: openIndex === i ? '1.25rem' : '0',
-                  }}
-                >
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--color-gray)' }}>
-                    {faq.answer}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Accordion */}
+        <div>
+          {faqs.map((item, i) => (
+            <FAQItem
+              key={i}
+              item={item}
+              isOpen={openIndex === i}
+              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+            />
+          ))}
         </div>
       </div>
     </section>

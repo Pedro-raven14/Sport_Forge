@@ -1,94 +1,104 @@
 import { useEffect, useRef, useState } from 'react';
 
 const stats = [
-  { value: 150, suffix: '+', label: 'Clients accompagnés' },
-  { value: 10, suffix: '', label: "Ans d'expérience" },
-  { value: 4.9, suffix: '/5', label: 'Note moyenne', decimal: true },
-  { value: 92, suffix: '%', label: 'Objectifs atteints' },
+  { value: 150, suffix: '+', label: 'CLIENTS ACCOMPAGNÉS' },
+  { value: 10, suffix: '', label: 'ANS D\'EXPÉRIENCE' },
+  { value: '4,9', suffix: '/5', label: 'NOTE MOYENNE' },
+  { value: 92, suffix: '%', label: 'OBJECTIFS ATTEINTS' },
 ];
 
-function AnimatedNumber({ target, suffix, decimal }) {
+function useCountUp(target, duration = 1800, start = false) {
   const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const started = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const duration = 1600;
-          const steps = 60;
-          const increment = target / steps;
-          let current = 0;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(decimal ? Math.round(current * 10) / 10 : Math.floor(current));
-            }
-          }, duration / steps);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target, decimal]);
+    if (!start || typeof target !== 'number') return;
+    let startTime = null;
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * target));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [target, duration, start]);
 
-  const display = decimal ? count.toFixed(1).replace('.', ',') : count;
+  return count;
+}
+
+function StatItem({ value, suffix, label, animate }) {
+  const numericValue = typeof value === 'number' ? value : null;
+  const count = useCountUp(numericValue ?? 0, 1800, animate && numericValue !== null);
+  const displayValue = numericValue !== null ? count : value;
 
   return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
+    <div style={{
+      flex: '1 1 180px',
+      textAlign: 'center',
+      padding: '2.5rem 1rem',
+    }}>
+      <div style={{
+        fontFamily: "'Anton', sans-serif",
+        fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+        color: '#C6F432',
+        lineHeight: 1,
+        letterSpacing: '-0.01em',
+      }}>
+        {displayValue}{suffix}
+      </div>
+      <div style={{
+        fontSize: '0.7rem',
+        letterSpacing: '0.2em',
+        color: 'rgba(245,244,240,0.6)',
+        marginTop: '0.75rem',
+        textTransform: 'uppercase',
+        fontWeight: 600,
+      }}>
+        {label}
+      </div>
+    </div>
   );
 }
 
 export default function Stats() {
+  const ref = useRef(null);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setAnimate(true); },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      id="stats"
-      className="py-16 lg:py-24"
-      style={{ backgroundColor: 'var(--color-black)' }}
+      ref={ref}
+      style={{
+        background: '#0A0A0A',
+        borderTop: '1px solid rgba(198,244,50,0.1)',
+        borderBottom: '1px solid rgba(198,244,50,0.1)',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x"
-          style={{ borderColor: 'rgba(255,255,255,0.08)' }}
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center lg:items-center text-center px-4 lg:px-8 py-4"
-            >
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 900,
-                  fontSize: 'clamp(3.5rem, 8vw, 6.5rem)',
-                  color: 'var(--color-lime)',
-                  lineHeight: 1,
-                  marginBottom: '0.5rem',
-                }}
-              >
-                <AnimatedNumber
-                  target={stat.value}
-                  suffix={stat.suffix}
-                  decimal={stat.decimal}
-                />
-              </div>
-              <p
-                className="text-xs font-bold uppercase tracking-widest"
-                style={{ color: 'var(--color-gray)' }}
-              >
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div style={{
+        maxWidth: '1280px',
+        margin: '0 auto',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'stretch',
+      }}>
+        {stats.map((stat, i) => (
+          <div key={stat.label} style={{
+            flex: '1 1 200px',
+            display: 'flex',
+            alignItems: 'center',
+            borderRight: i < stats.length - 1 ? '1px solid rgba(245,244,240,0.08)' : 'none',
+          }}>
+            <StatItem {...stat} animate={animate} />
+          </div>
+        ))}
       </div>
     </section>
   );

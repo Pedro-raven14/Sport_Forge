@@ -14,173 +14,208 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleAnchorClick = (e, href) => {
-    e.preventDefault();
+  const handleNavClick = (href) => {
     setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
-      <header
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      {/* Desktop Navbar */}
+      <nav
         style={{
-          backgroundColor: scrolled ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.85)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1000,
+          background: scrolled ? 'rgba(10,10,10,0.95)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(198,244,50,0.1)' : 'none',
+          transition: 'background 0.3s ease, border-bottom 0.3s ease',
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-[72px]">
+        <div style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: '0 1.5rem',
+          height: '72px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '1rem',
+        }}>
+          {/* Logo */}
+          <a
+            href="#hero"
+            onClick={(e) => { e.preventDefault(); handleNavClick('#hero'); }}
+            style={{ display: 'flex', flexDirection: 'column', lineHeight: 1, textDecoration: 'none' }}
+          >
+            <span style={{
+              fontFamily: "'Anton', sans-serif",
+              fontSize: '1.6rem',
+              letterSpacing: '0.05em',
+              color: '#F5F4F0',
+            }}>
+              FORG<span style={{ color: '#C6F432' }}>E</span>
+            </span>
+            <span style={{ fontSize: '0.6rem', color: 'rgba(245,244,240,0.5)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '1px' }}>
+              by Alex Rivière
+            </span>
+          </a>
 
-            {/* Logo — FORGE vert sur fond sombre + "by Alex Rivière" à droite */}
-            <a
-              href="#"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="flex items-baseline gap-2 shrink-0 leading-none"
-            >
-              {/* Bloc FORGE : fond noir + texte blanc */}
-              <span
-                className="px-2 py-1"
-                style={{
-                  backgroundColor: 'rgba(10,10,10,1)',
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 900,
-                  fontSize: '1.35rem',
-                  letterSpacing: '-0.01em',
-                  color: 'var(--color-white)',
-                  lineHeight: 1,
-                  display: 'block',
-                }}
-              >
-                FORGE
-              </span>
-              {/* "by Alex Rivière" à droite, aligné en bas */}
-              <span
-                style={{
-                  fontSize: '0.58rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.04em',
-                  color: 'var(--color-gray)',
-                }}
-              >
-                by Alex Rivière
-              </span>
-            </a>
-
-            {/* Nav desktop */}
-            <nav className="hidden lg:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleAnchorClick(e, link.href)}
-                  className="text-sm font-medium transition-colors duration-200 hover:text-white"
-                  style={{ color: 'rgba(245,245,240,0.7)' }}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Right side */}
-            <div className="hidden lg:flex items-center gap-5">
-              {/* Availability indicator */}
-              <span className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--color-white)' }}>
-                <span
-                  className="w-2 h-2 rounded-full animate-pulse-dot"
-                  style={{ backgroundColor: 'var(--color-lime)' }}
-                />
-                3 places disponibles ce mois-ci
-              </span>
-
-              {/* CTA */}
+          {/* Links (desktop) */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }} className="nav-desktop">
+            {navLinks.map((link) => (
               <a
-                href="#contact"
-                onClick={(e) => handleAnchorClick(e, '#contact')}
-                className="btn-lime text-sm"
+                key={link.href}
+                href={link.href}
+                className="nav-link"
+                onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
               >
-                Réserver un bilan offert
+                {link.label}
               </a>
+            ))}
+          </div>
+
+          {/* Right side */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            {/* Availability badge */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'rgba(198,244,50,0.08)',
+              border: '1px solid rgba(198,244,50,0.2)',
+              borderRadius: '20px',
+              padding: '4px 12px',
+              fontSize: '0.72rem',
+              color: '#F5F4F0',
+              whiteSpace: 'nowrap',
+            }}
+            className="availability-badge"
+            >
+              <span style={{ width: '7px', height: '7px', background: '#C6F432', borderRadius: '50%', display: 'inline-block' }} className="animate-pulse-dot" />
+              3 places disponibles ce mois-ci
             </div>
 
-            {/* Mobile hamburger */}
-            <button
-              className="lg:hidden p-2 rounded"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              style={{ color: 'var(--color-white)' }}
-            >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile menu */}
-      <div
-        className="fixed inset-0 z-40 lg:hidden transition-all duration-300"
-        style={{
-          pointerEvents: menuOpen ? 'auto' : 'none',
-          opacity: menuOpen ? 1 : 0,
-        }}
-      >
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0"
-          style={{ backgroundColor: 'rgba(10,10,10,0.96)' }}
-          onClick={() => setMenuOpen(false)}
-        />
-
-        {/* Drawer */}
-        <div
-          className="absolute top-16 left-0 right-0 px-6 py-8 flex flex-col gap-6 transition-transform duration-300"
-          style={{
-            backgroundColor: 'var(--color-dark)',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
-            transform: menuOpen ? 'translateY(0)' : 'translateY(-10px)',
-          }}
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleAnchorClick(e, link.href)}
-              className="font-display font-700 text-2xl uppercase tracking-wide"
-              style={{ color: 'var(--color-white)' }}
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <div className="pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
-            <span className="flex items-center gap-2 text-xs mb-4" style={{ color: 'var(--color-gray)' }}>
-              <span
-                className="w-2 h-2 rounded-full animate-pulse-dot"
-                style={{ backgroundColor: 'var(--color-lime)' }}
-              />
-              3 places disponibles ce mois-ci
-            </span>
+            {/* CTA Button */}
             <a
               href="#contact"
-              onClick={(e) => handleAnchorClick(e, '#contact')}
-              className="btn-lime w-full justify-center"
+              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+              className="btn-press"
+              style={{
+                background: '#C6F432',
+                color: '#0A0A0A',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                padding: '10px 18px',
+                borderRadius: '4px',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+                display: 'inline-block',
+              }}
             >
               Réserver un bilan offert
             </a>
+
+            {/* Burger (mobile) */}
+            <button
+              onClick={() => setMenuOpen(true)}
+              aria-label="Ouvrir le menu"
+              className="burger-btn"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#F5F4F0',
+                padding: '4px',
+                display: 'none',
+              }}
+            >
+              <Menu size={26} />
+            </button>
           </div>
         </div>
+      </nav>
+
+      {/* Mobile full-screen menu */}
+      <div
+        className={`mobile-menu ${menuOpen ? 'open' : ''}`}
+        aria-hidden={!menuOpen}
+      >
+        <button
+          onClick={() => setMenuOpen(false)}
+          aria-label="Fermer le menu"
+          style={{
+            position: 'absolute',
+            top: '1.5rem',
+            right: '1.5rem',
+            background: 'transparent',
+            border: 'none',
+            color: '#F5F4F0',
+            padding: '4px',
+          }}
+        >
+          <X size={32} />
+        </button>
+
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+            style={{
+              fontFamily: "'Anton', sans-serif",
+              fontSize: '2.5rem',
+              color: '#F5F4F0',
+              textDecoration: 'none',
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              transition: 'color 0.2s',
+            }}
+            onMouseEnter={(e) => e.target.style.color = '#C6F432'}
+            onMouseLeave={(e) => e.target.style.color = '#F5F4F0'}
+          >
+            {link.label}
+          </a>
+        ))}
+
+        <a
+          href="#contact"
+          onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+          className="btn-press"
+          style={{
+            background: '#C6F432',
+            color: '#0A0A0A',
+            fontWeight: 700,
+            fontSize: '0.9rem',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            padding: '14px 28px',
+            borderRadius: '4px',
+            textDecoration: 'none',
+            marginTop: '1rem',
+          }}
+        >
+          Réserver un bilan offert
+        </a>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .nav-desktop { display: none !important; }
+          .burger-btn { display: block !important; }
+          .availability-badge { display: none !important; }
+        }
+      `}</style>
     </>
   );
 }

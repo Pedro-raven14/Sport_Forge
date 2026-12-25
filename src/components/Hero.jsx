@@ -1,189 +1,216 @@
-import { ArrowDown, ArrowRight, Check } from 'lucide-react';
-import heroImg from '../assets/hero.jpg';
-
-const handleAnchorClick = (e, href) => {
-  e.preventDefault();
-  const target = document.querySelector(href);
-  if (target) {
-    const offset = 80;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }
-};
+import { ChevronDown } from 'lucide-react';
+import heroBg from '../assets/hero (1).jpg';
 
 export default function Hero() {
+  const scrollToMethod = () => {
+    document.querySelector('#methode')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  const scrollToContact = () => {
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
-      className="relative flex flex-col overflow-hidden"
-      style={{ backgroundColor: 'var(--color-black)', paddingTop: '72px', minHeight: '100vh' }}
+      id="hero"
+      style={{
+        position: 'relative',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'flex-end',
+        paddingBottom: '6rem',
+        overflow: 'hidden',
+      }}
     >
-      {/* Background image avec overlay fort */}
-      <div className="absolute inset-0">
-        <img
-          src={heroImg}
-          alt="Entrainement sportif"
-          className="w-full h-full object-cover object-center"
-          style={{ opacity: 0.25 }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(10,10,10,0.5) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.95) 100%)',
-          }}
-        />
-      </div>
+      {/* Background image */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        backgroundImage: `url(${heroBg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center top',
+        backgroundRepeat: 'no-repeat',
+      }} />
 
-      {/* Badge expérience - coin droit, centré verticalement */}
-      <div
-        className="absolute right-6 lg:right-14 hidden md:flex flex-col items-center justify-center"
-        style={{ top: '38%' }}
-      >
-        <div
-          className="w-28 h-28 rounded-full flex flex-col items-center justify-center border-2"
-          style={{ borderColor: 'var(--color-lime)' }}
-        >
-          <span
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 900,
-              fontSize: '1.9rem',
-              lineHeight: 1,
-              color: 'var(--color-lime)',
-            }}
-          >
-            10+
-          </span>
-          <span
-            className="text-center font-semibold uppercase leading-tight mt-1"
-            style={{
-              fontSize: '0.58rem',
-              letterSpacing: '0.12em',
-              color: 'var(--color-white)',
-            }}
-          >
-            Ans d&apos;expérience
-          </span>
+      {/* Dark gradient overlay */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'linear-gradient(to right, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.5) 100%)',
+      }} />
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%)',
+      }} />
+
+      {/* Content */}
+      <div style={{
+        position: 'relative',
+        zIndex: 10,
+        maxWidth: '1280px',
+        margin: '0 auto',
+        padding: '0 1.5rem',
+        width: '100%',
+      }}>
+        {/* 10+ badge */}
+        <div style={{
+          position: 'absolute',
+          top: '-18rem',
+          right: '2rem',
+          width: '110px',
+          height: '110px',
+          borderRadius: '50%',
+          border: '2px solid #C6F432',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          animation: 'fadeInUp 0.8s ease 0.5s forwards',
+          opacity: 0,
+        }}>
+          <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.8rem', color: '#F5F4F0', lineHeight: 1 }}>10+</span>
+          <span style={{ fontSize: '0.55rem', color: '#C6F432', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '4px' }}>ANS D'EXPÉRIENCE</span>
         </div>
-      </div>
 
-      {/* Texte filigrane "BETTER THAN YESTERDAY" */}
-      <div
-        className="absolute right-0 hidden lg:block select-none pointer-events-none"
-        style={{
-          top: '25%',
-          fontFamily: 'var(--font-display)',
-          fontWeight: 900,
-          fontSize: 'clamp(3.5rem, 7vw, 6.5rem)',
-          textTransform: 'uppercase',
-          lineHeight: 1.05,
-          color: 'rgba(255,255,255,0.05)',
-          letterSpacing: '0.08em',
-          paddingRight: '3rem',
-          textAlign: 'right',
-        }}
-      >
-        BETTER<br />THAN<br />YESTERDAY
-      </div>
-
-      {/* Contenu principal — centré verticalement, tout visible sans scroll */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center w-full py-8 lg:py-12">
-
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 900,
+        {/* Main title */}
+        <h1 style={{ marginBottom: '1.5rem', lineHeight: 0.9 }}>
+          <div style={{
+            fontFamily: "'Anton', sans-serif",
+            fontSize: 'clamp(3.5rem, 10vw, 9rem)',
             textTransform: 'uppercase',
-            lineHeight: 0.92,
-            fontSize: 'clamp(2.8rem, 8vw, 6.5rem)',
-            paddingLeft: 'clamp(1rem, 3vw, 3rem)',
-            paddingRight: 'clamp(1rem, 3vw, 3rem)',
-            letterSpacing: '-0.01em',
-            marginBottom: '1.2rem',
-          }}
-        >
-          <span style={{ color: 'var(--color-white)', display: 'block' }}>DEVIENS</span>
-          <span style={{ display: 'block' }}>
-            <span style={{ color: 'var(--color-white)' }}>PLUS </span>
-            <em style={{ color: 'var(--color-lime)', fontStyle: 'italic' }}>FORT.</em>
-          </span>
-          <span style={{ color: 'var(--color-white)', display: 'block' }}>PLUS FIABLE.</span>
-          <span style={{ display: 'block' }}>
-            <span style={{ color: 'var(--color-white)' }}>POUR LA </span>
-            <em style={{ color: 'var(--color-lime)', fontStyle: 'italic' }}>VIE.</em>
-          </span>
+            color: '#F5F4F0',
+            animation: 'fadeInUp 0.6s ease 0.1s forwards',
+            opacity: 0,
+          }}>
+            DEVIENS PLUS <span style={{ color: '#C6F432' }}>FORT.</span>
+          </div>
+          <div style={{
+            fontFamily: "'Anton', sans-serif",
+            fontSize: 'clamp(3.5rem, 10vw, 9rem)',
+            textTransform: 'uppercase',
+            color: '#F5F4F0',
+            animation: 'fadeInUp 0.6s ease 0.25s forwards',
+            opacity: 0,
+          }}>
+            PLUS <span style={{ color: '#C6F432' }}>FIABLE.</span>
+          </div>
+          <div style={{
+            fontFamily: "'Anton', sans-serif",
+            fontSize: 'clamp(3rem, 8vw, 7.5rem)',
+            textTransform: 'uppercase',
+            color: '#F5F4F0',
+            fontStyle: 'italic',
+            animation: 'fadeInUp 0.6s ease 0.4s forwards',
+            opacity: 0,
+          }}>
+            POUR LA VIE.
+          </div>
         </h1>
 
-        {/* Sous-titre */}
-        <p
-          className="text-base leading-snug max-w-lg mb-7"
-          style={{
-            color: 'rgba(245,245,240,0.85)',
-            paddingLeft: 'clamp(1rem, 3vw, 3rem)',
-            paddingRight: 'clamp(1rem, 3vw, 3rem)',
-          }}
-        >
-          Coaching personnalisé à Lille. Force, mobilité, remise en forme{' '}
-          <strong style={{ color: 'var(--color-white)', fontWeight: 700 }}>
-            — sans blabla, avec des résultats.
-          </strong>
+        {/* Subtitle */}
+        <p style={{
+          fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+          color: '#F5F4F0',
+          maxWidth: '520px',
+          lineHeight: 1.6,
+          marginBottom: '2.5rem',
+          fontWeight: 500,
+          animation: 'fadeInUp 0.6s ease 0.55s forwards',
+          opacity: 0,
+        }}>
+          Coaching personnalisé à Cotonou. Force, mobilité, remise en forme —{' '}
+          <strong>sans blabla, avec des résultats.</strong>
         </p>
 
         {/* CTAs */}
-        <div
-          className="flex flex-wrap gap-4 mb-5"
-          style={{
-            paddingLeft: 'clamp(1rem, 3vw, 3rem)',
-            paddingRight: 'clamp(1rem, 3vw, 3rem)',
-          }}
-        >
-          <a
-            href="#contact"
-            onClick={(e) => handleAnchorClick(e, '#contact')}
-            className="btn-lime"
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '1rem',
+          marginBottom: '2rem',
+          animation: 'fadeInUp 0.6s ease 0.7s forwards',
+          opacity: 0,
+        }}>
+          <button
+            onClick={scrollToContact}
+            className="btn-press"
+            style={{
+              background: '#C6F432',
+              color: '#0A0A0A',
+              fontWeight: 700,
+              fontSize: '1rem',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              padding: '16px 32px',
+              border: 'none',
+              borderRadius: '4px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
           >
-            Réserver un bilan offert
-            <ArrowRight size={17} />
-          </a>
-          <a
-            href="#methode"
-            onClick={(e) => handleAnchorClick(e, '#methode')}
-            className="btn-outline"
+            RÉSERVER UN BILAN OFFERT <span style={{ fontSize: '1.1rem' }}>→</span>
+          </button>
+          <button
+            onClick={scrollToMethod}
+            className="btn-press"
+            style={{
+              background: 'transparent',
+              color: '#F5F4F0',
+              fontWeight: 700,
+              fontSize: '1rem',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              padding: '16px 32px',
+              border: '2px solid rgba(245,244,240,0.4)',
+              borderRadius: '4px',
+            }}
           >
-            Voir la méthode
-          </a>
+            VOIR LA MÉTHODE
+          </button>
         </div>
 
-        {/* Social proof */}
-        <div
-          className="flex flex-wrap items-center gap-5"
-          style={{
-            paddingLeft: 'clamp(1rem, 3vw, 3rem)',
-            paddingRight: 'clamp(1rem, 3vw, 3rem)',
-          }}
-        >
+        {/* Reassurance line */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+          animation: 'fadeInUp 0.6s ease 0.85s forwards',
+          opacity: 0,
+        }}>
           {['1er bilan offert', 'Sans engagement', 'Coach certifié'].map((item) => (
-            <span
-              key={item}
-              className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: 'rgba(245,245,240,0.75)' }}
-            >
-              <Check size={13} style={{ color: 'var(--color-lime)' }} />
-              {item}
+            <span key={item} style={{
+              fontSize: '0.85rem',
+              color: 'rgba(245,244,240,0.75)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}>
+              <span style={{ color: '#C6F432', fontWeight: 700 }}>✓</span> {item}
             </span>
           ))}
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <a
-        href="#stats"
-        onClick={(e) => handleAnchorClick(e, '#stats')}
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-40 hover:opacity-90 transition-opacity"
+      <button
+        onClick={scrollToMethod}
         aria-label="Défiler vers le bas"
+        style={{
+          position: 'absolute',
+          bottom: '2rem',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'transparent',
+          border: 'none',
+          color: '#F5F4F0',
+          zIndex: 10,
+        }}
+        className="animate-bounce-slow"
       >
-        <ArrowDown size={20} style={{ color: 'var(--color-white)' }} />
-      </a>
+        <ChevronDown size={32} strokeWidth={1.5} />
+      </button>
     </section>
   );
 }

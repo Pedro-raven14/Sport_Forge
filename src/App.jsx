@@ -119,7 +119,7 @@ export default function App() {
             {AVIS.map((a) => (
               <figure key={a.n}>
                 <p className="resultat">{a.r}</p>
-                <blockquote>« {a.q} »</blockquote>
+                <blockquote>«&nbsp;{a.q}&nbsp;»</blockquote>
                 <figcaption>{a.n}</figcaption>
               </figure>
             ))}

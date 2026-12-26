@@ -161,7 +161,7 @@ export default function App() {
           <p className="footer-mark" aria-hidden="true">Forge</p>
           <div className="footer-legal">
             <span>Quartier Haie Vive, Cotonou, Bénin</span>
-            <span>Studio fictif, projet de portfolio. Aucun cookie, aucune donnée enregistrée.</span>
+            <span>Site fictif, réalisé pour un portfolio. Le studio, le coach, les avis, les prix et les coordonnées sont inventés.</span>
             <a href="https://pedro-akpaoka.vercel.app">Voir le portfolio</a>
           </div>
         </div>

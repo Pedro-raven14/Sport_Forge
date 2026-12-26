@@ -2,13 +2,8 @@ import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Barre from './components/Barre'
 import Contact from './components/Contact'
-import hero from './assets/hero.jpg'
-import coach from './assets/coach.jpg'
-import coaching from './assets/coaching.jpg'
-import studio from './assets/studio.jpg'
-import stretch from './assets/stretch.jpg'
-import exterior from './assets/exterior.jpg'
-import kettlebell from './assets/kettlebell.jpg'
+import Photo from './components/Photo'
+import { useApparition } from './useApparition'
 
 const LIENS = [
   ['#programmes', 'Programmes'],
@@ -40,6 +35,7 @@ export default function App() {
   const [ouvert, setOuvert] = useState(false)
   const [objectif, setObjectif] = useState('Remise en forme')
   const fermer = () => setOuvert(false)
+  useApparition()
 
   return (
     <>
@@ -60,7 +56,7 @@ export default function App() {
       <main id="contenu">
         <section className="hero">
           <div className="wrap hero-txt">
-            <h1>Plus fort.<br />Plus longtemps.</h1>
+            <h1><span className="ligne"><span>Plus fort.</span></span> <span className="ligne"><span>Plus longtemps.</span></span></h1>
             <div>
               <p>Coaching individuel à Cotonou. Force, mobilité, remise en forme : un plan construit pour toi, et quelqu’un pour le tenir avec toi.</p>
               <div className="actions">
@@ -70,7 +66,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-img">
-            <img src={hero} alt="Un homme soulève une kettlebell dans le studio" fetchPriority="high" />
+            <Photo nom="hero" sizes="(min-width: 901px) 100vw, 160vw" alt="Un homme soulève une kettlebell dans le studio" prioritaire />
             <span className="bandes" aria-hidden="true"><i className="rouge" /><i className="bleu" /><i className="jaune" /><i className="vert" /></span>
           </div>
         </section>
@@ -88,7 +84,7 @@ export default function App() {
             <h2>Trois programmes</h2>
             <p>Tous commencent par un bilan offert de 45 minutes.</p>
           </div>
-          <div className="programmes">
+          <div className="programmes" data-anim>
             {PROGRAMMES.map((p) => (
               <article key={p.nom} className={p.c}>
                 <h3>{p.nom}</h3>
@@ -103,7 +99,7 @@ export default function App() {
         </section>
 
         <section id="coach" className="coach">
-          <img src={coach} alt="Alex Rivière, bras croisés, souriant" loading="lazy" />
+          <Photo nom="coach" alt="Alex Rivière, bras croisés, souriant" sizes="(min-width: 901px) 45vw, 100vw" data-anim />
           <div>
             <h2>Salut, moi c’est Alex</h2>
             <p>Je suis coach depuis dix ans. J’ai accompagné des cadres surmenés, des parents débordés, des gens persuadés que le sport n’était pas pour eux.</p>
@@ -119,7 +115,7 @@ export default function App() {
 
         <section className="wrap bloc">
           <h2>Ce qu’ils ont soulevé</h2>
-          <div className="avis">
+          <div className="avis" data-anim>
             {AVIS.map((a) => (
               <figure key={a.n}>
                 <p className="resultat">{a.r}</p>
@@ -135,12 +131,12 @@ export default function App() {
             <h2>Le studio, à Haie Vive</h2>
             <p>Ouvert du lundi au samedi, de 7 h à 21 h. Jamais plus de quelques personnes en même temps.</p>
           </div>
-          <div className="photos">
-            <img src={studio} alt="La salle, parquet et lumière naturelle" loading="lazy" />
-            <img src={exterior} alt="La façade du studio au coucher du soleil, entre les palmiers" loading="lazy" />
-            <img src={kettlebell} alt="Mains couvertes de magnésie sur une kettlebell" loading="lazy" />
-            <img src={coaching} alt="Alex corrige un squat pendant une séance" loading="lazy" />
-            <img src={stretch} alt="Étirement au sol dans la lumière du matin" loading="lazy" />
+          <div className="photos" data-anim>
+            <Photo nom="studio" alt="La salle, parquet et lumière naturelle" sizes="(min-width: 901px) 67vw, 100vw" />
+            <Photo nom="exterior" alt="La façade du studio au coucher du soleil, entre les palmiers" sizes="(min-width: 901px) 34vw, 50vw" />
+            <Photo nom="kettlebell" alt="Mains couvertes de magnésie sur une kettlebell" sizes="(min-width: 901px) 34vw, 50vw" />
+            <Photo nom="coaching" alt="Alex corrige un squat pendant une séance" sizes="(min-width: 901px) 34vw, 50vw" />
+            <Photo nom="stretch" alt="Étirement au sol dans la lumière du matin" sizes="(min-width: 901px) 34vw, 50vw" />
           </div>
         </section>
 

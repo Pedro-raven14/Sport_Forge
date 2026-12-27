@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import Barre from './components/Barre'
 import Contact from './components/Contact'
 import Photo from './components/Photo'
+import { immediat } from './immediat'
 import { useApparition } from './useApparition'
 
 const LIENS = [
@@ -43,7 +44,7 @@ export default function App() {
       <header className="header">
         <div className="wrap header-in">
           <a href="#" className="logo" onClick={fermer}>Forge</a>
-          <button className="burger" aria-expanded={ouvert} aria-controls="nav" aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>
+          <button className="burger" aria-expanded={ouvert} aria-controls="nav" aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} {...immediat(() => setOuvert((o) => !o))}>
             {ouvert ? <X /> : <Menu />}
           </button>
           <nav id="nav" className={ouvert ? 'nav open' : 'nav'}>

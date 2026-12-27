@@ -13,7 +13,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-  body { background: var(--craie); color: var(--encre); font: 400 1.0625rem/1.6 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--craie); color: var(--encre); font: 400 1.0625rem/1.6 'Archivo', 'Archivo Repli', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-stretch: 125%; font-weight: 800; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
   h1 { font-size: clamp(2.6rem, 7.6vw, 7.25rem); line-height: .95; }
   h2 { font-size: clamp(2rem, 4.4vw, 3.9rem); }
@@ -48,16 +48,17 @@
   .nav a:not(.btn):hover { color: var(--rouge); }
   .nav .btn { padding: .65rem 1.2rem; }
   .burger { display: none; padding: .6rem; margin-right: -.6rem; }
+  button svg { pointer-events: none; }
 
   .hero-txt { display: grid; grid-template-columns: 1.9fr 1fr; gap: 2rem 3rem; align-items: end; padding-block: 3.5rem 3rem; }
   .hero-txt p { font-size: 1.125rem; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
   .hero-img { position: relative; }
   .photo { display: block; overflow: hidden; background: #cfd4d3; }
-  .photo img { height: 100%; object-position: inherit; }
+  .photo img { height: 100%; object-position: var(--cadrage, 50% 50%); background: var(--cadrage, 50% 50%) / cover no-repeat; }
   .ligne { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.24em; }
   .ligne > span { display: block; }
-  .hero-img .photo { height: clamp(20rem, 62vh, 42rem); object-position: 50% 8%; }
+  .hero-img .photo { height: clamp(20rem, 62vh, 42rem); --cadrage: 50% 8%; }
   .bandes { display: grid; grid-template-columns: 25fr 20fr 15fr 10fr; height: 1.1rem; }
 
   .bloc { padding-block: 7rem 0; }
@@ -100,7 +101,7 @@
   .programmes :focus-visible { outline-color: #fff; }
 
   .coach { display: grid; grid-template-columns: 1fr 1.25fr; margin-top: 7rem; background: var(--jaune); }
-  .coach .photo { height: 100%; max-height: 46rem; object-position: 50% 20%; }
+  .coach .photo { height: 100%; max-height: 46rem; --cadrage: 50% 20%; }
   .coach > div { padding: 5rem clamp(1.25rem, 7vw, 7rem); align-self: center; }
   .coach p { font-size: 1.2rem; margin-top: 1.5rem; max-width: 34rem; }
   .diplomes { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.5rem; font-weight: 700; max-width: 34rem; }
@@ -189,7 +190,7 @@
     .nav .btn { margin-top: 1rem; padding: .95rem; }
     .hero-txt, .tete, .programmes, .coach, .avis, .duo, .barre-info { grid-template-columns: 1fr; }
     .hero-txt { padding-block: 2rem; }
-    .hero-img .photo { height: 22rem; object-position: 47% 10%; }
+    .hero-img .photo { height: 22rem; --cadrage: 47% 10%; }
     .bloc, .studio { padding-top: 5rem; }
     .tete { margin-bottom: 2rem; }
     .barre { margin-top: 2rem; }

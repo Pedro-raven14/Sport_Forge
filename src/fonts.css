@@ -6,3 +6,38 @@
   font-display: swap;
   src: url(./assets/fonts/archivo-400-900.woff2) format('woff2');
 }
+
+/* Polices de secours, ajustées pour occuper la même place : le texte ne bouge pas quand la vraie arrive. */
+@font-face {
+  font-family: 'Archivo Repli';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  size-adjust: 97.95%;
+  ascent-override: 89.84%;
+  descent-override: 21.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Repli';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 100%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 97.94%;
+  ascent-override: 89.85%;
+  descent-override: 21.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Repli';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 125%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 127.94%;
+  ascent-override: 68.78%;
+  descent-override: 16.41%;
+  line-gap-override: 0%;
+}

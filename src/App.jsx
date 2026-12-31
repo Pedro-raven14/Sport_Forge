@@ -159,7 +159,7 @@ export default function App() {
           <div className="footer-legal">
             <span>Quartier Haie Vive, Cotonou, Bénin</span>
             <span>Site fictif, réalisé pour un portfolio. Le studio, le coach, les avis, les prix et les coordonnées sont inventés.</span>
-            <a href="https://pedro-akpaoka.vercel.app">Voir le portfolio</a>
+            <a href="https://pedro-dev.pages.dev">Voir Pedro Dev</a>
           </div>
         </div>
       </footer>
